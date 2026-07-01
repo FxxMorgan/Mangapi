@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cypher Manga — Premium Reader</title>
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+  <meta name="theme-color" content="#ff6b2c">
+  
+  <!-- Google Fonts (Outfit & Space Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Ionicons -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glowing Orbs -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar backdrop for mobile -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    
+    <!-- === LEFT SIDEBAR NAVIGATION === -->
+    <aside class="sidebar" id="app-sidebar">
+      <button class="sidebar-close-btn" id="sidebar-close-btn" title="Cerrar menú">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div class="brand" id="brand-logo">
+        <ion-icon name="book-outline" class="brand-icon"></ion-icon>
+        <h1>Cy<span>pher</span> Manga</h1>
+      </div>
+      
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li class="active" id="nav-item-home">
+            <a id="nav-link-home">
+              <ion-icon name="home-outline"></ion-icon>
+              <span>Inicio</span>
+            </a>
+          </li>
+          <li id="nav-item-search">
+            <a id="nav-link-search">
+              <ion-icon name="search-outline"></ion-icon>
+              <span>Buscador</span>
+            </a>
+          </li>
+          <li id="nav-item-library">
+            <a id="nav-link-library">
+              <ion-icon name="bookmarks-outline"></ion-icon>
+              <span>Biblioteca</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <!-- === SERVER SELECTOR === -->
+      <div class="provider-selector-container">
+        <label for="provider-select">
+          <ion-icon name="server-outline"></ion-icon>
+          <span>Servidor Activo</span>
+        </label>
+        <div class="select-wrapper">
+          <select id="provider-select">
+            <option value="all" selected>Todos los Servidores</option>
+            <option value="zonatmoto">Zonatmo</option>
+            <option value="emperorscan">Emperor Scan</option>
+            <option value="olympus">Olympus Scanlation</option>
+            <option value="capibaratraductor">Capibara Traductor</option>
+          </select>
+          <ion-icon name="chevron-down-outline" class="select-arrow"></ion-icon>
+        </div>
+      </div>
+
+      <!-- === THEME SWITCHER === -->
+      <div class="theme-switcher-container">
+        <button id="theme-toggle-btn" class="btn-theme-toggle" title="Cambiar Tema">
+          <ion-icon name="sunny-outline" class="theme-icon-light"></ion-icon>
+          <ion-icon name="moon-outline" class="theme-icon-dark"></ion-icon>
+          <span id="theme-toggle-text">Modo Claro</span>
+        </button>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="api-status-badge online" id="status-badge">
+          <span class="status-dot"></span>
+          <span class="status-text">Todos los Servidores</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- === RIGHT MAIN CONTENT AREA === -->
+    <main class="main-content">
+      
+      <!-- Top Bar with Search -->
+      <header class="top-bar">
+        <button class="menu-toggle-btn" id="menu-toggle-btn" title="Abrir menú">
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+        <div class="mobile-brand">
+          <ion-icon name="book-outline" class="brand-icon"></ion-icon>
+          <span>Cypher</span>
+        </div>
+        <div class="search-container">
+          <form id="search-form" class="search-form">
+            <div class="search-box-wrapper">
+              <ion-icon name="search-outline" class="search-icon"></ion-icon>
+              <input type="text" id="search-input" placeholder="Buscar mangas..." autocomplete="off">
+              <button type="submit" class="btn-search-submit"></button>
+            </div>
+          </form>
+        </div>
+      </header>
+
+      <!-- --- 1. HOME VIEW PANEL --- -->
+      <section id="home-view" class="view-panel">
+        <!-- Featured Hero Section -->
+        <div class="hero-banner" id="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1600');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-type-badge">MANHWA RECOMENDADO</span>
+            <h2 class="hero-title" id="hero-title">Cargando recomendación...</h2>
+            
+            <div class="hero-meta-row">
+              <div class="hero-meta-item rating">
+                <ion-icon name="star"></ion-icon>
+                <span id="hero-status">En curso</span>
+              </div>
+              <div class="hero-meta-item">
+                <ion-icon name="language-outline"></ion-icon>
+                <span>Español</span>
+              </div>
+            </div>
+
+            <p class="hero-synopsis" id="hero-synopsis">
+              Explora y lee tus manhwas y mangas favoritos en español de forma fluida, rápida y con una interfaz premium sin anuncios molestos.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn-hero play" id="hero-read-btn">
+                <ion-icon name="book-sharp"></ion-icon>
+                <span>Leer Ahora</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Carousels -->
+        <div class="carousel-section">
+          <div class="carousel-row hidden" id="row-history">
+            <h3 class="section-heading">🕒 Continuar Leyendo</h3>
+            <div class="carousel-container" id="carousel-history"></div>
+          </div>
+
+          <div class="carousel-row">
+            <h3 class="section-heading">🔥 Novedades</h3>
+            <div class="carousel-container" id="carousel-novedades">
+              <div class="skeleton-row">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-row">
+            <h3 class="section-heading">⭐ Más Populares</h3>
+            <div class="carousel-container" id="carousel-populares">
+              <div class="skeleton-row">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-row">
+            <h3 class="section-heading">⚔️ Acción y Aventura</h3>
+            <div class="carousel-container" id="carousel-accion">
+              <div class="skeleton-row">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- --- 2. GRID VIEW PANEL (Catalog explore / Search results) --- -->
+      <section class="view-panel hidden" id="grid-view">
+        <div class="grid-header">
+          <h2 id="results-title">Resultados de Búsqueda</h2>
+          <span class="results-count" id="results-count">0 items</span>
+        </div>
+
+        <!-- ===== ADVANCED FILTER BAR ===== -->
+        <div class="filter-bar" id="filter-bar">
+          <!-- Genre -->
+          <div class="filter-group">
+            <label class="filter-label" for="filter-genre">
+              <ion-icon name="pricetag-outline"></ion-icon>
+              Género
+            </label>
+            <div class="select-wrap">
+              <select id="filter-genre">
+                <option value="">Todos</option>
+                <option value="Acción">⚔️ Acción</option>
+                <option value="Aventura">🗺️ Aventura</option>
+                <option value="Comedia">😂 Comedia</option>
+                <option value="Drama">🎭 Drama</option>
+                <option value="Fantasía">🧙 Fantasía</option>
+                <option value="Romance">💕 Romance</option>
+                <option value="Sobrenatural">👻 Sobrenatural</option>
+                <option value="Misterio">🔍 Misterio</option>
+                <option value="Ecchi">🔞 Ecchi</option>
+                <option value="Reencarnación">♻️ Reencarnación</option>
+                <option value="Harem">💫 Harem</option>
+                <option value="Psicológico">🧠 Psicológico</option>
+                <option value="Horror">😱 Horror</option>
+                <option value="Apocalíptico">💥 Apocalíptico</option>
+                <option value="Supervivencia">🛡️ Supervivencia</option>
+                <option value="Superpoderes">⚡ Superpoderes</option>
+                <option value="Artes Marciales">🥋 Artes Marciales</option>
+                <option value="Ciencia Ficción">🚀 Ciencia Ficción</option>
+                <option value="Historia">📜 Historia</option>
+                <option value="Recuentos de la vida">🌿 Slice of Life</option>
+              </select>
+              <ion-icon name="chevron-down-outline" class="select-arrow-sm"></ion-icon>
+            </div>
+          </div>
+
+          <!-- Type -->
+          <div class="filter-group">
+            <label class="filter-label" for="filter-type">
+              <ion-icon name="earth-outline"></ion-icon>
+              Tipo
+            </label>
+            <div class="select-wrap">
+              <select id="filter-type">
+                <option value="">Todos</option>
+                <option value="manga">🇯🇵 Manga</option>
+                <option value="manhwa">🇰🇷 Manhwa</option>
+                <option value="manhua">🇨🇳 Manhua</option>
+              </select>
+              <ion-icon name="chevron-down-outline" class="select-arrow-sm"></ion-icon>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="filter-group">
+            <label class="filter-label" for="filter-status">
+              <ion-icon name="pulse-outline"></ion-icon>
+              Estado
+            </label>
+            <div class="select-wrap">
+              <select id="filter-status">
+                <option value="">Todos</option>
+                <option value="ongoing">🟢 En curso</option>
+                <option value="completed">✅ Completado</option>
+              </select>
+              <ion-icon name="chevron-down-outline" class="select-arrow-sm"></ion-icon>
+            </div>
+          </div>
+
+          <!-- Order By -->
+          <div class="filter-group">
+            <label class="filter-label" for="filter-order">
+              <ion-icon name="swap-vertical-outline"></ion-icon>
+              Ordenar
+            </label>
+            <div class="select-wrap">
+              <select id="filter-order">
+                <option value="recently_updated">🕐 Recientes</option>
+                <option value="views">👁️ Más vistos</option>
+                <option value="score">⭐ Mejor valorados</option>
+                <option value="title">🔤 Título (A-Z)</option>
+                <option value="chapters_count">📚 Más capítulos</option>
+              </select>
+              <ion-icon name="chevron-down-outline" class="select-arrow-sm"></ion-icon>
+            </div>
+          </div>
+
+          <!-- Apply & Reset Buttons -->
+          <div class="filter-actions">
+            <button class="btn-filter-apply" id="btn-filter-apply">
+              <ion-icon name="options-outline"></ion-icon>
+              Filtrar
+            </button>
+            <button class="btn-filter-reset" id="btn-filter-reset" title="Limpiar filtros">
+              <ion-icon name="refresh-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filters Tags Row -->
+        <div class="active-filters-row hidden" id="active-filters-row"></div>
+
+        <!-- Loading State -->
+        <div class="loading-state hidden" id="results-loading">
+          <div class="spinner"></div>
+          <p>Conectando con Zonatmo...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="results-empty">
+          <ion-icon name="book-outline" class="empty-icon"></ion-icon>
+          <p>No se encontraron resultados para tu búsqueda.</p>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="catalog-grid" id="results-grid"></div>
+      </section>
+
+      <!-- --- 2.5. LIBRARY VIEW PANEL --- -->
+      <section class="view-panel hidden" id="library-view">
+        <div class="grid-header">
+          <h2>Mi Biblioteca</h2>
+          <span class="results-count" id="library-count">0 items</span>
+        </div>
+        <div class="empty-state" id="library-empty">
+          <ion-icon name="bookmarks-outline" class="empty-icon"></ion-icon>
+          <p>Aún no has guardado ningún manga en tus favoritos.</p>
+        </div>
+        <div class="catalog-grid hidden" id="library-grid"></div>
+      </section>
+
+      <!-- --- 3. DYNAMIC READER VIEW PANEL (Centered Cascade) --- -->
+      <section class="view-panel hidden" id="reader-view">
+        <div class="reader-header-bar">
+          <button class="btn-reader-back" id="btn-reader-back">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>Volver</span>
+          </button>
+          <div class="reader-titles">
+            <h3 id="reader-manga-title">Manga Title</h3>
+            <div class="reader-sub-row" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px;">
+              <div class="reader-chapter-select-wrapper" style="position: relative; display: inline-block;">
+                <select id="reader-chapter-select" style="background: transparent; border: none; color: #94a3b8; font-family: var(--font-body); font-size: 12px; font-weight: 700; outline: none; cursor: pointer; padding-right: 14px; appearance: none; -webkit-appearance: none; max-width: 200px; text-align: center; text-align-last: center;">
+                  <!-- Options populated dynamically -->
+                </select>
+                <ion-icon name="chevron-down-outline" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 10px; color: #94a3b8; pointer-events: none;"></ion-icon>
+              </div>
+              <span id="reader-page-counter" class="reader-page-counter hidden" style="margin: 0; display: inline; color: var(--accent-orange); background: var(--accent-orange-light); padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700;">Pág. 1 / 1</span>
+            </div>
+          </div>
+          <div class="reader-nav-controls" style="display: flex; align-items: center; gap: 8px;">
+            <div class="reader-mode-select-container">
+              <ion-icon name="book-outline" class="reader-mode-icon"></ion-icon>
+              <select id="reader-mode-select" class="reader-mode-select">
+                <option value="cascade">📜 Cascada (Webtoon)</option>
+                <option value="ltr">➡️ LTR (Izq a Der)</option>
+                <option value="rtl">⬅️ RTL (Der a Izq)</option>
+              </select>
+            </div>
+            <button class="btn-reader-nav" id="btn-prev-chapter" title="Capítulo Anterior">
+              <ion-icon name="chevron-back-outline"></ion-icon>
+            </button>
+            <button class="btn-reader-nav" id="btn-next-chapter" title="Siguiente Capítulo">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </button>
+            <button class="btn-reader-nav" id="btn-reader-settings" title="Ajustes de Lectura">
+              <ion-icon name="settings-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Glassmorphic Reader Settings Panel -->
+        <div class="reader-settings-panel hidden" id="reader-settings-panel">
+          <h4 style="margin-bottom: 12px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 6px; color: white;">Ajustes del Lector</h4>
+          
+          <!-- Brightness Control -->
+          <div class="setting-row" style="margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; display: flex; align-items: center; gap: 6px;">
+              <ion-icon name="sunny-outline" style="color: var(--accent-orange);"></ion-icon> Brillo
+            </label>
+            <input type="range" id="reader-brightness" min="30" max="100" value="100" style="width: 100%; accent-color: var(--accent-orange);">
+          </div>
+          
+          <!-- Reading Width (only for Cascade mode) -->
+          <div class="setting-row" id="setting-width-row" style="margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; display: flex; align-items: center; gap: 6px;">
+              <ion-icon name="resize-outline" style="color: var(--accent-orange);"></ion-icon> Ancho de Lectura
+            </label>
+            <select id="reader-width-select" style="background: #1e293b; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; outline: none; width: 100%;">
+              <option value="600px">Estrecho (600px)</option>
+              <option value="800px" selected>Normal (800px)</option>
+              <option value="1000px">Ancho (1000px)</option>
+              <option value="100%">Pantalla Completa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reader-loading-state" id="reader-loading">
+          <div class="spinner"></div>
+          <p>Cargando páginas del capítulo...</p>
+        </div>
+
+        <!-- Centered Webtoon Cascade / Page Viewport -->
+        <div class="webtoon-container" id="webtoon-container"></div>
+        
+        <!-- Interactive Page Slider Bar for Horizontal Mode -->
+        <div class="reader-page-slider-bar hidden" id="reader-page-slider-bar">
+          <input type="range" id="reader-page-range" min="1" max="1" value="1">
+          <span id="reader-page-range-val">Pág. 1 / 1</span>
+        </div>
+        
+        <div class="reader-footer-nav">
+          <button class="btn-footer-nav" id="btn-footer-prev">
+            <ion-icon name="chevron-back-outline"></ion-icon>
+            <span>Anterior</span>
+          </button>
+          <button class="btn-footer-nav primary" id="btn-footer-back-detail">
+            <ion-icon name="list-outline"></ion-icon>
+            <span>Lista de Capítulos</span>
+          </button>
+          <button class="btn-footer-nav" id="btn-footer-next">
+            <span>Siguiente</span>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- === 4. IMMERSIVE OVERLAY DETAIL MODAL === -->
+  <div id="details-modal" class="modal-container hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="btn-close-modal" id="btn-close-modal" title="Cerrar detalles">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <div class="modal-body">
+        <div class="details-header-card">
+          <img id="details-poster" src="" alt="Manga Cover" class="details-poster">
+          <div class="details-meta-info">
+            <span class="media-type-badge">MANHUA</span>
+            <h3 id="details-title">Título del Manga</h3>
+            <p id="details-author" class="subtext">Autor: ...</p>
+            
+            <div class="meta-row">
+              <div class="meta-item rating">
+                <ion-icon name="star"></ion-icon>
+                <span id="details-status">En curso</span>
+              </div>
+              <div class="meta-item">
+                <ion-icon name="language-outline"></ion-icon>
+                <span>Español</span>
+              </div>
+            </div>
+
+            <div class="details-genres" id="details-genres">
+              <!-- Genres populated dynamically -->
+            </div>
+
+            <div class="details-actions" style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+              <button id="btn-modal-resume" class="btn-hero play hidden" style="padding: 8px 16px; font-size: 13px; border-radius: 30px;">
+                <ion-icon name="play-sharp"></ion-icon>
+                <span>Reanudar</span>
+              </button>
+              <button id="btn-modal-favorite" class="btn-modal-action-fav">
+                <ion-icon name="heart-outline" id="fav-icon"></ion-icon>
+                <span id="fav-text">Guardar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synopsis -->
+        <div class="details-section">
+          <h4>Sinopsis</h4>
+          <p id="details-synopsis" class="synopsis-text">Cargando...</p>
+        </div>
+
+        <!-- Chapters list -->
+        <div class="details-section">
+          <div class="chapters-header">
+            <h4>Capítulos Disponibles</h4>
+            <span class="chapters-count" id="chapters-count">0 capítulos</span>
+          </div>
+          
+          <div class="chapters-list-wrapper">
+            <div class="chapters-grid" id="chapters-grid">
+              <!-- Chapters populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP for smooth page transitions and micro-interactions -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
